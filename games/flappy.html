@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title></title Cappy Jump>
+<style>
+body {
+    background: #70c5ce;
+    text-align: center;
+    font-family: Arial;
+    color: white;
+}
+canvas {
+    background: #b5e8e8;
+    border: 4px solid white;
+    max-width: 95%;
+}
+</style>
+</head>
+<body>
+
+<h1>🐤 Cappy Jump</h1>
+<canvas id="game" width="400" height="500"></canvas>
+<h3>Press SPACE or CLICK to fly!</h3>
+
+<script>
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+
+let bird = {x:80,y:200,v:0};
+let pipes = [];
+let score = 0;
+let over = false;
+let started = false;
+
+function reset() {
+    bird.y = 200;
+    bird.v = 0;
+    pipes = [];
+    score = 0;
+    over = false;
+    started = true;
+    addPipe();
+}
+
+function addPipe() {
+    pipes.push({
+        x:400,
+        top:Math.random()*200+50,
+        passed:false
+    });
+}
+
+function fly() {
+    if (over) reset();
+    started = true;
+    bird.v = -6;
+}
+
+document.addEventListener("keydown",e=>{
+    if(e.code==="Space") {
+        e.preventDefault();
+        fly();
+    }
+});
+
+canvas.addEventListener("click",fly);
+
+function update() {
+    ctx.clearRect(0,0,400,500);
+
+    if(started && !over) {
+        bird.v += 0.35;
+        bird.y += bird.v;
+
+        if(bird.y>480 || bird.y<15) over=true;
+
+        pipes.forEach(p=>{
+            p.x -= 2;
+
+            if(
+                bird.x+15>p.x &&
+                bird.x-15<p.x+55 &&
+                (bird.y-15<p.top || bird.y+15>p.top+145)
+            ) over=true;
+
+            if(!p.passed && p.x+55<bird.x) {
+                score++;
+                p.passed=true;
+            }
+        });
+
+        if(pipes.length && pipes[pipes.length-1].x<220)
+            addPipe();
+
+        pipes=pipes.filter(p=>p.x>-60);
+    }
+
+
+// Draw jungle trees
+pipes.forEach(p => {
+
+    // Top tree trunk
+    ctx.fillStyle = "#79502D";
+    ctx.fillRect(p.x + 15, 0, 25, p.top);
+
+    // Top tree leaves
+    ctx.fillStyle = "#176B35";
+    ctx.fillRect(p.x, p.top - 25, 55, 25);
+
+    ctx.fillStyle = "#2E9B45";
+    ctx.beginPath();
+    ctx.arc(p.x + 10, p.top - 18, 17, 0, Math.PI * 2);
+    ctx.arc(p.x + 28, p.top - 28, 19, 0, Math.PI * 2);
+    ctx.arc(p.x + 48, p.top - 17, 17, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Bottom tree trunk
+    ctx.fillStyle = "#79502D";
+    ctx.fillRect(p.x + 15, p.top + 145, 25, 500);
+
+    // Bottom tree leaves
+    ctx.fillStyle = "#176B35";
+    ctx.fillRect(p.x, p.top + 145, 55, 25);
+
+    ctx.fillStyle = "#2E9B45";
+    ctx.beginPath();
+    ctx.arc(p.x + 10, p.top + 155, 17, 0, Math.PI * 2);
+    ctx.arc(p.x + 28, p.top + 165, 19, 0, Math.PI * 2);
+    ctx.arc(p.x + 48, p.top + 155, 17, 0, Math.PI * 2);
+    ctx.fill();
+});
+
+
+// Capybara body
+ctx.fillStyle = "#A96F43";
+ctx.beginPath();
+ctx.ellipse(bird.x, bird.y, 19, 13, 0, 0, Math.PI * 2);
+ctx.fill();
+
+// Capybara head
+ctx.fillStyle = "#B98250";
+ctx.beginPath();
+ctx.ellipse(bird.x + 12, bird.y - 5, 11, 10, 0, 0, Math.PI * 2);
+ctx.fill();
+
+// Ears
+ctx.fillStyle = "#89532F";
+ctx.beginPath();
+ctx.arc(bird.x + 5, bird.y - 13, 4, 0, Math.PI * 2);
+ctx.arc(bird.x + 18, bird.y - 13, 4, 0, Math.PI * 2);
+ctx.fill();
+
+// Eyes
+ctx.fillStyle = "black";
+ctx.beginPath();
+ctx.arc(bird.x + 17, bird.y - 7, 2, 0, Math.PI * 2);
+ctx.fill();
+
+// Nose
+ctx.fillStyle = "#302018";
+ctx.beginPath();
+ctx.ellipse(bird.x + 22, bird.y - 2, 3, 2, 0, 0, Math.PI * 2);
+ctx.fill();
+
+// Feet
+ctx.fillStyle = "#704326";
+ctx.fillRect(bird.x - 8, bird.y + 10, 5, 5);
+ctx.fillRect(bird.x + 5, bird.y + 10, 5, 5);
+
+    ctx.fillStyle="white";
+    ctx.font="bold 30px Arial";
+    ctx.fillText(score,190,40);
+
+    if(!started) {
+        ctx.font="20px Arial";
+        ctx.fillText("CLICK TO START!",110,280);
+    }
+
+    if(over) {
+        ctx.font="30px Arial";
+        ctx.fillText("GAME OVER!",105,230);
+        ctx.font="18px Arial";
+        ctx.fillText("Click to restart",125,270);
+    }
+
+    requestAnimationFrame(update);
+}
+
+update();
+</script>
+</body>
+</html>

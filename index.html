@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Totally Schoolwork | Games</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #101322;
+            color: white;
+        }
+
+        header {
+            background: #191f38;
+            padding: 25px;
+            text-align: center;
+            border-bottom: 3px solid #00e5ff;
+        }
+
+        header h1 {
+            margin: 0;
+            color: #00e5ff;
+            font-size: 35px;
+        }
+
+        nav {
+            padding: 15px;
+            text-align: center;
+            background: #242b48;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 15px;
+            font-weight: bold;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 65px 20px;
+        }
+
+        .hero h2 {
+            font-size: 38px;
+        }
+
+        .hero p {
+            color: #b9c5e8;
+        }
+
+        .games {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            padding: 30px;
+        }
+
+        .game-card {
+            background: #202944;
+            border: 1px solid #354365;
+            border-radius: 15px;
+            padding: 25px;
+            width: 250px;
+            text-align: center;
+        }
+
+        .game-card h3 {
+            color: #00e5ff;
+        }
+
+        .game-card a {
+            display: inline-block;
+            background: #00c9e8;
+            color: #101322;
+            padding: 12px 22px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .game-card a:hover {
+            background: white;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #8995b8;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🎮 TOTALLY SCHOOLWORK</h1>
+    <p>Your gaming destination!</p>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="#games">Games</a>
+</nav>
+
+<section class="hero">
+    <h2>Welcome to the Arcade!</h2>
+    <p>Take a break and play some awesome games.</p>
+</section>
+
+<section class="games" id="games">
+
+    <div class="game-card">
+        <h3>🐤 >Cappy Jump</h3>
+        <p>Fly through the pipes and beat your high score!</p>
+        <a href="games/flappy.html">PLAY NOW</a>
+    </div>
+
+    <div class="game-card">
+        <h3>🚀 Coming Soon</h3>
+        <p>More awesome games are on the way!</p>
+        <a href="#games">COMING SOON</a>
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 Totally Schoolwork</p>
+</footer>
+
+</body>
+</html>
