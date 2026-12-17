@@ -30,7 +30,7 @@ const ctx = canvas.getContext("2d");
 let bird = {x:80,y:200,v:0};
 let pipes = [];
 let score = 0;
-let over = false;
+let highScore = Number(localStorage.getItem("capybaraHighScore")) || 0;let over = false;
 let started = false;
 
 function reset() {
@@ -84,11 +84,15 @@ function update() {
                 (bird.y-15<p.top || bird.y+15>p.top+145)
             ) over=true;
 
-            if(!p.passed && p.x+55<bird.x) {
-                score++;
-                p.passed=true;
-            }
-        });
+if(!p.passed && p.x+55<bird.x) {
+    score++;
+    p.passed=true;
+
+    if(score > highScore) {
+        highScore = score;
+        localStorage.setItem("capybaraHighScore", highScore);
+    }
+}        });
 
         if(pipes.length && pipes[pipes.length-1].x<220)
             addPipe();
@@ -175,7 +179,9 @@ ctx.fillRect(bird.x + 5, bird.y + 10, 5, 5);
     if(!started) {
         ctx.font="20px Arial";
         ctx.fillText("CLICK TO START!",110,280);
-    }
+ ctx.fillStyle = "white";
+ctx.font = "20px Arial";
+ctx.fillText("BEST: " + highScore, 15, 65);   }
 
     if(over) {
         ctx.font="30px Arial";
