@@ -44,11 +44,11 @@ button {
 <p>Use W and S to move your paddle!</p>
 
 <p>DIFFICULTY:</p>
-<select id="difficulty" onchange="startGame(paused = false;
-document.getElementById("pauseButton").textContent = "PAUSE";)">
+<select id="difficulty" onchange="startGame()">
     <option value="easy">Easy</option>
     <option value="medium">Medium</option>
     <option value="hard">Hard</option>
+    <option value="insane">INSANE</option>
 </select>
 <canvas id="game" width="600" height="400"></canvas>
 
@@ -141,6 +141,11 @@ if (difficulty === "medium") {
 if (difficulty === "hard") {
     computerSpeed = 260;
     reactionChance = 0.995;
+}
+
+if (difficulty === "insane") {
+    computerSpeed = 360;
+    reactionChance = 1.0;
 }
 // Computer AI
 let target = ball.y - right.h / 2;
