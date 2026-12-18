@@ -109,7 +109,7 @@ function resetBall(direction = 1) {
 document.addEventListener("keydown", e => {
     keys[e.key.toLowerCase()] = true;
 
-    if(["w","s"," "].includes(e.key.toLowerCase())) {
+    if(["w","s"," ","arrowup","arrowdown"].includes(e.key.toLowerCase())) {
         e.preventDefault();
     }
 });
@@ -121,18 +121,17 @@ document.addEventListener("keyup", e => {
 function update(dt) {
     if(!running || paused) return;
 
-    // Player movement
-    if(keys["w"]) left.y -= 350 * dt;
-    if(keys["s"]) left.y += 350 * dt;
+// Player movement
+if(keys["w"] || keys["arrowup"]) left.y -= 350 * dt;
+if(keys["s"] || keys["arrowdown"]) left.y += 350 * dt;
 
-    left.y = Math.max(0, Math.min(320, left.y));
+left.y = Math.max(0, Math.min(400 - left.h, left.y));
 
 // Difficulty settings
 let difficulty = document.getElementById("difficulty").value;
 
 let computerSpeed = 120;
 let reactionChance = 0.97;
-
 if (difficulty === "medium") {
     computerSpeed = 180;
     reactionChance = 0.985;
